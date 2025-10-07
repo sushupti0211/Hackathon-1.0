@@ -9,9 +9,9 @@ export function updatePetStats(pet: Pet): Pet {
   const hoursSinceLastFed = (now - pet.lastFed) / (1000 * 60 * 60);
   const hoursSinceLastPlayed = (now - pet.lastPlayed) / (1000 * 60 * 60);
 
-  let newHunger = Math.min(100, pet.hunger + (hoursSinceLastFed * HUNGER_INCREASE_PER_HOUR));
-  let newHappiness = Math.max(0, pet.happiness - (hoursSinceLastPlayed * HAPPINESS_DECREASE_PER_HOUR));
-  let newEnergy = Math.max(0, pet.energy - (hoursSinceLastPlayed * ENERGY_DECREASE_PER_HOUR));
+  const newHunger = Math.min(100, pet.hunger + (hoursSinceLastFed * HUNGER_INCREASE_PER_HOUR));
+  const newHappiness = Math.max(0, pet.happiness - (hoursSinceLastPlayed * HAPPINESS_DECREASE_PER_HOUR));
+  const newEnergy = Math.max(0, pet.energy - (hoursSinceLastPlayed * ENERGY_DECREASE_PER_HOUR));
 
   let newHealth = pet.health;
   if (newHunger > 80) {

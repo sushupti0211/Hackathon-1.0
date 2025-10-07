@@ -65,7 +65,7 @@ export function PetDisplay({ pet, onUpdatePet, onDeletePet }: PetDisplayProps) {
     onUpdatePet(updated);
   };
 
-  const handleGameComplete = (score: number) => {
+  const handleGameComplete = (_score: number) => {
     const updated = playWithPet(currentPet);
     setCurrentPet(updated);
     onUpdatePet(updated);
